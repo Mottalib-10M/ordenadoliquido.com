@@ -47,8 +47,7 @@ const td = "border border-neutral-200 px-4 py-2";
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
-  <article class="pt-6 pb-12 md:pb-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div data-bandeau class="bg-primary-800"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6">
       <nav aria-label="Breadcrumb" class="mb-6 text-sm text-neutral-500">
         <ol class="flex items-center gap-1.5 flex-wrap">
           <li><a href="/" class="hover:text-primary-600 no-underline text-neutral-500">Início</a></li>
@@ -60,6 +59,9 @@ const td = "border border-neutral-200 px-4 py-2";
       <h1 class="text-3xl md:text-4xl font-extrabold text-neutral-900 mb-6">
         Escalões de IRS 2027: o que diz a proposta de Orçamento
       </h1>
+  </div></div>
+  <article class="pt-4 pb-12 md:pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="mb-8 text-neutral-700 leading-relaxed">{CITAVEIS['/guides/escaloes-irs-2027/']}</p>
       <MiniSimAutonome client:visible kind="escaloes2027" lang="pt" locale="pt-PT" href="/" />
 

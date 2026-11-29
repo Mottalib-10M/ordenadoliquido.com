@@ -206,6 +206,8 @@ const ogImage = `https://ordenadoliquido.com/og/${cheminOg || 'accueil'}.png`;
       })();
     </script>
 
+    <!-- Tableaux plus larges que l'écran : indice « deslize » (attribut + CSS), recalculé si le simulateur change le tableau. -->
+    <script is:inline>(function(){function v(){document.querySelectorAll('main table').forEach(function(t){var b=t.closest('.table-scroll,.overflow-x-auto')||t,d=b.scrollWidth-b.clientWidth>4;if(d)b.setAttribute('data-indice-defilement','');else b.removeAttribute('data-indice-defilement')})}var r=0;function w(){if(!r){r=1;requestAnimationFrame(function(){r=0;v()})}}addEventListener('load',function(){v();var m=document.querySelector('main');if(m&&window.MutationObserver)new MutationObserver(w).observe(m,{childList:true,subtree:true})});addEventListener('resize',w)})();</script>
     <style is:global>
       @import "../styles/global.css";
     </style>

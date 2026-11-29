@@ -121,22 +121,19 @@ const articleSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
 
-  <!-- Breadcrumb -->
-  <div class="bg-neutral-50 border-b border-neutral-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-baseline justify-between gap-x-6">
+
+  <!-- Hero -->
+  <section data-bandeau class="relative bg-primary-800 text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.18]" style="background-image: radial-gradient(circle at 18% 22%, #35a876 0, transparent 45%), radial-gradient(circle at 88% 12%, #ffc72c 0, transparent 38%);" aria-hidden="true"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 md:pb-16">
+      <div class="max-w-6xl">
+        <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-6">
       <nav class="flex items-center gap-2 text-sm text-neutral-500">
         <a href="/" class="hover:text-primary-600 no-underline">Calculadora</a>
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         <span class="text-neutral-800 font-medium">Sal&aacute;rio {salario.brutoMensal}&euro; Bruto</span>
       </nav><span data-crumb-aside></span>
-    </div>
-  </div>
-
-  <!-- Hero -->
-  <section class="relative bg-primary-800 text-white overflow-hidden">
-    <div class="absolute inset-0 opacity-[0.18]" style="background-image: radial-gradient(circle at 18% 22%, #35a876 0, transparent 45%), radial-gradient(circle at 88% 12%, #ffc72c 0, transparent 38%);" aria-hidden="true"></div>
-    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 md:pb-16">
-      <div class="max-w-6xl">
+        </div>
         <h1 class="text-3xl md:text-5xl font-extrabold leading-[1.08] text-white">
           Sal&aacute;rio de {formatEuro(salario.brutoMensal)} brutos<br />
           <span class="text-accent-400">quanto fica l&iacute;quido</span>
@@ -189,7 +186,7 @@ const articleSchema = {
       <p class="text-neutral-500 text-center mb-8">
         Ajuste o estado civil, dependentes e IRS Jovem para ver como o l&iacute;quido varia. O simulador usa os escal&otilde;es e tabelas de reten&ccedil;&atilde;o oficiais de 2026.
       </p>
-      <SalaryCalculator client:idle />
+      <SalaryCalculator client:idle bruto={salario.brutoMensal} />
     </div>
   </section>
 
@@ -412,7 +409,7 @@ const articleSchema = {
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {tips.map((tip) => (
-          <div class="bg-white rounded-xl shadow border border-neutral-200 p-6">
+          <div class="bg-white rounded-xl shadow border border-neutral-200 p-6 md:odd:last:col-span-2">
             <h3 class="text-lg font-bold text-neutral-800 mb-2">{tip.titulo}</h3>
             <p class="text-sm text-neutral-600 leading-relaxed">{tip.descricao}</p>
           </div>

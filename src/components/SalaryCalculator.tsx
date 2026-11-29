@@ -27,10 +27,10 @@ function formatPercent(value: number): string {
   }).format(value);
 }
 
-export default function SalaryCalculator() {
+export default function SalaryCalculator({ bruto = 1500 }: { bruto?: number }) {
   // Le texte saisi est la source de verite ; le nombre en est derive. Sans cela, un
   // champ vide est rejete et React y reecrit l'ancienne valeur a chaque frappe.
-  const [grossText, setGrossText] = useState<string>("1500");
+  const [grossText, setGrossText] = useState<string>(String(bruto));
   // Le champ en cours de saisie n'est jamais mis en forme : y reecrire pendant la
   // frappe est la panne corrigee deux fois aujourd'hui.
   const [emEdicao, setEmEdicao] = useState(false);
@@ -174,7 +174,7 @@ export default function SalaryCalculator() {
           calculee, pas decorative.
       */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
-        <div className="relative bg-primary-800 rounded-2xl shadow-xl shadow-primary-900/20 p-6 md:p-7 text-white overflow-hidden">
+        <div data-resultat className="relative bg-primary-800 rounded-2xl shadow-xl shadow-primary-900/20 p-6 md:p-7 text-white overflow-hidden">
           <div
             className="absolute inset-0 opacity-20 pointer-events-none"
             style={{ backgroundImage: "radial-gradient(circle at 85% 15%, #ffc72c 0, transparent 55%)" }}

@@ -140,8 +140,7 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
   canonical="/guides/"
 >
 
-  <section class="pt-6 pb-12 md:pb-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div data-bandeau class="bg-primary-800"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6">
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="mb-6 text-sm text-neutral-500">
         <ol class="flex items-center gap-1.5">
@@ -153,6 +152,9 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
       <h1 class="text-3xl md:text-4xl font-extrabold text-neutral-900 mb-4">
         Guias sobre Salários, IRS e Impostos em Portugal
       </h1>
+  </div></div>
+  <section class="pt-4 pb-12 md:pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* §21 : o paragrafo que um motor de resposta pode extrair, antes do
           resto do corpo. O chapeu tem uma linha : nao se extrai. */}
       <p class="mb-8 text-neutral-700 leading-relaxed">{CITAVEIS['/guides/']}</p>
@@ -192,7 +194,7 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
     </div>
   </section>
 
-  <section class="max-w-6xl mx-auto mb-10">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
     <h2 class="text-2xl font-bold text-neutral-900 mb-3">Por que guia começar</h2>
     <p class="text-neutral-700 leading-relaxed">
       Se nunca leu um recibo de vencimento com atenção, comece pela
@@ -212,7 +214,7 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
       qualquer número possa ser verificado na origem.
     </p>
   </section>
-  <section class="max-w-6xl mx-auto mt-12 border-t border-neutral-200 pt-8">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 border-t border-neutral-200 pt-8">
     <h2 class="text-2xl font-bold text-neutral-900 mb-3">Os valores de 2026 num relance</h2>
     <p class="text-neutral-700 leading-relaxed mb-5">
       As referências que voltam em quase todos os cálculos. São as mesmas que o simulador
@@ -241,7 +243,7 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
     </p>
   </section>
 
-  <section class="max-w-6xl mx-auto mt-12 border-t border-neutral-200 pt-8">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 border-t border-neutral-200 pt-8">
     <h2 class="text-2xl font-bold text-neutral-900 mb-4">Perguntas frequentes sobre salários, IRS e impostos em Portugal</h2>
     <div class="space-y-3">
       {faqs.map((f) => (

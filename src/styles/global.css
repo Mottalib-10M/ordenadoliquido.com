@@ -409,4 +409,19 @@ main :is([class*="text-3xl"], [class*="text-4xl"]):not(h1, section.bg-primary-80
   main .bg-primary-50 :is(.text-primary-800, .text-primary-900) { color:#a8d8c0; } /* textes vert très foncé de l'encadré, devenu sombre */ /* encadré du résultat : resté clair sous un texte vert clair (1,8:1) */
   footer.bg-neutral-900 :is(p, time, span:not(a *)) { color:#9a9a91; }
 }
+/* Bandeau unique (recette du 2026-11-28) : sur toutes les pages, fil d'Ariane et titre dans un seul conteneur peint
+   [data-bandeau] (fond vert du bandeau de l'accueil). Avant : pages intérieures avec le titre sur fond clair, fil d'Ariane des
+   pages de salaire sur un ruban gris au-dessus du bandeau. */
+main [data-bandeau] :is(h1, nav, nav a, nav span, nav li, nav svg) { color:#fff; }
+main [data-bandeau] h1 { margin-bottom:0; }
+main div[data-bandeau] nav { margin-bottom:1rem; }
+main [data-bandeau] nav a { text-decoration:underline; text-decoration-color:#FFE7A3; text-decoration-thickness:2px; text-underline-offset:3px; }
+main [data-bandeau] nav a:hover { color:#FFE7A3; }
+main [data-bandeau] :is(.trust-top, .trust-top *) { color:#fff; }
+/* Indice « faites glisser » : attribut posé par le script de fin de Layout sur le cadre qui déborde, texte écrit ici (jamais d'élément inséré dans un îlot React). */
+[data-indice-defilement]::before { content:"Deslize para ver todas as colunas \2192"; display:block; position:sticky; left:0; width:max-content; padding:.5rem .75rem .15rem; font-size:.85rem; font-weight:600; line-height:1.2; color:#046A38; white-space:nowrap; }
+/* Bouton ☰ ouvert : le fond clair de survol (hover:bg-neutral-100) laissait la croix blanche sur blanc -> voile léger */
+header.sticky #mobile-menu-btn:hover, header.sticky #mobile-menu-btn[aria-expanded="true"] { background:rgba(255,255,255,.16); }
+/* L'indice tient lieu de marge au-dessus du tableau (sinon marge + indice = trou de 51 px, check-layout). */
+main .table-scroll[data-indice-defilement], main .prose .overflow-x-auto[data-indice-defilement], main .overflow-x-auto[data-indice-defilement] { margin-top:.5rem; }
 /* === fin de la charte du pays === */

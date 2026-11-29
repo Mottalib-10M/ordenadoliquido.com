@@ -618,7 +618,8 @@ export function getTaxTips(s: SalarioEntry, d: DerivedNumbers): TaxTip[] {
   const deducaoMaxSaude = Math.min(1000, s.irsAnual * 0.15);
   const deducaoMaxEduc = Math.min(800, s.irsAnual * 0.30);
   const totalDeducoes = deducaoMaxSaude + deducaoMaxEduc + DEDUCAO_RENDAS_2026 + 250;
-  const pctIrsRecuperado = totalDeducoes / s.irsAnual;
+  // Sem IRS (salários baixos) a divisão dava « ∞% » ; as deduções nunca recuperam mais do que o imposto.
+  const pctIrsRecuperado = s.irsAnual > 0 ? Math.min(1, totalDeducoes / s.irsAnual) : 0;
 
   const deducoesVariations = [
     `Para o seu rendimento de ${eur(d.brutoAnual)} anuais, pode deduzir: despesas de sa\u00fade (15%, at\u00e9 ${eur(deducaoMaxSaude)}), educa\u00e7\u00e3o (30%, at\u00e9 ${eur(deducaoMaxEduc)}), habita\u00e7\u00e3o (15% das rendas, at\u00e9 ${eur(DEDUCAO_RENDAS_2026)}) e despesas gerais familiares (35%, at\u00e9 250\u00a0\u20ac). O total m\u00e1ximo de dedu\u00e7\u00f5es pode atingir ${eur(totalDeducoes)}, reduzindo o IRS de ${eur(s.irsAnual)} em at\u00e9 ${pct(pctIrsRecuperado)}.`,

@@ -60,8 +60,7 @@ import ContextoFolha from '../../components/ContextoFolha.astro';
     ]
   })} />
 
-  <section class="pt-6 pb-12 md:pb-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div data-bandeau class="bg-primary-800"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6">
       <nav class="text-sm text-neutral-500 mb-6">
         <a href="/" class="hover:text-primary-600">Calculadora</a>
         <span class="mx-1">/</span>
@@ -69,6 +68,9 @@ import ContextoFolha from '../../components/ContextoFolha.astro';
       </nav>
 
       <h1 class="text-3xl md:text-4xl font-extrabold text-neutral-900 mb-4">Glossário de termos de salário e IRS</h1>
+  </div></div>
+  <section class="pt-4 pb-12 md:pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* §21 : o paragrafo que um motor de resposta pode extrair, antes do
           resto do corpo. O chapeu tem uma linha : nao se extrai. */}
       <p class="mb-8 text-neutral-700 leading-relaxed">{CITAVEIS['/glossario/']}</p>
@@ -170,7 +172,7 @@ import ContextoFolha from '../../components/ContextoFolha.astro';
     </div>
   </section>
 
-  <section class="max-w-6xl mx-auto mt-12 border-t border-neutral-200 pt-8">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 border-t border-neutral-200 pt-8">
     <h2 class="text-2xl font-bold text-neutral-900 mb-4">Perguntas frequentes sobre os termos de salário e IRS</h2>
     <div class="space-y-3">
       {faqs.map((f) => (
