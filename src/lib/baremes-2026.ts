@@ -42,8 +42,8 @@ export const ESCALOES_IRS_2026: EscalaoIRS[] = comParcela(ESCALOES_BASE);
 
 /**
  * Escalões de 2027 PROPOSTOS : Proposta de Lei n.º 110/XVII/2.ª (Orçamento do Estado para 2027), artigo 60.º, nova redação
- * do artigo 68.º do CIRS : limites atualizados em 3,88 %, taxas de 2026. Votação final global marcada para 24 de novembro
- * de 2026 : não é lei. Mínimo de existência proposto (art. 70.º) : o maior entre 13 580 € e 1,5 × 14 × IAS.
+ * do artigo 68.º do CIRS : limites atualizados em 3,88 %, taxas de 2026. Aprovada em votação final global a 24 de novembro
+ * de 2026 (RTP, relu le 2026-12-10), pas encore promulguée ni publiée au Diário da República. Mínimo de existência proposto (art. 70.º) : o maior entre 13 580 € e 1,5 × 14 × IAS.
  * Fonte : https://app.parlamento.pt/OE2027/HTML/OrcamentoEstado2027.html, lido em 2026-11-22.
  */
 export const ESCALOES_IRS_2027_PROPOSTA: EscalaoIRS[] = comParcela([

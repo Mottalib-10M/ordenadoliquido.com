@@ -67,7 +67,7 @@ const dateLisible = (iso, lang) => {
 
 const AUTHOR = {
   name: 'Radif Partners',
-  jobTitle: 'Éditeur de calculateurs et de guides pratiques',
+  jobTitle: 'Editora de calculadoras e guias práticos',
   knowsAbout: ['Personal finance', 'Payroll and income tax', 'Social security'],
 };
 
@@ -103,7 +103,9 @@ function enrichJsonLd(html, org, author) {
         n.foundingDate ??= org.foundingDate;
         n.publishingPrinciples ??= org.publishingPrinciples;
       }
-      if (types.includes('Organization') || (types.includes('Person') && n.name === author.name)) {
+      if (types.includes('Organization')) n.knowsAbout ??= author.knowsAbout;
+      // jobTitle est une propriété de Person seulement
+      if (types.includes('Person') && n.name === author.name) {
         n.jobTitle ??= author.jobTitle;
         n.knowsAbout ??= author.knowsAbout;
       }
@@ -125,6 +127,10 @@ function deshallow(cwd) {
   if (git(['rev-parse', '--is-shallow-repository'], cwd) !== 'true') return;
   git(['fetch', '--unshallow', '--quiet']) || git(['fetch', '--unshallow', '--quiet'], cwd);
 }
+
+// adresse complète → date du dernier vrai changement ; lue par le sitemap (lastmod par page, IV.8.2),
+// dont le hook build:done passe après celui-ci (trustKit est déclaré avant sitemap).
+export const pageDates = new Map();
 
 export default function trustKit(opts) {
   const localeOf = (path) => {
@@ -159,6 +165,7 @@ export default function trustKit(opts) {
             let html = await readFile(f, 'utf8');
             if (/<meta[^>]+robots[^>]+noindex/i.test(html) || html.includes('data-trust-kit')) continue;
             const path = f.split('/dist')[1]?.replace(/index\.html$/, '') || '/';
+            pageDates.set(`${opts.siteUrl}${path}`, date);
             const { t, lang, about, method } = localeOf(path);
             const dateTexte = dateLisible(date, lang);
             // Date en haut seulement sur une page de lecture (Article déclaré) ; sur un

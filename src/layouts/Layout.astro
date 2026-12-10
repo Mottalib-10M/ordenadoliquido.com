@@ -1,5 +1,6 @@
 ---
 import Consent from '../components/Consent.astro';
+import { CONTACT_EMAIL } from '../data/site-config';
 interface Props {
   title: string;
   description: string;
@@ -15,7 +16,8 @@ const canonicalUrl = `${siteUrl}${canonical ?? Astro.url.pathname}`;
 // script og-cards.py de la trame respecte. Sans elle, une page partagée sortait
 // en lien nu (relevé du 2026-09-26).
 const cheminOg = (canonical ?? '/').replace(/^\/+|\/+$/g, '').replace(/\//g, '-');
-const ogImage = `https://ordenadoliquido.com/og/${cheminOg || 'accueil'}.png`;
+// La page 404 n'a pas de carte à elle : elle reprend celle de l'accueil.
+const ogImage = `https://ordenadoliquido.com/og/${cheminOg && cheminOg !== '404' ? cheminOg : 'accueil'}.png`;
 ---
 
 <!doctype html>
@@ -77,7 +79,6 @@ const ogImage = `https://ordenadoliquido.com/og/${cheminOg || 'accueil'}.png`;
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Radif Partners",
-      "jobTitle": "Especialista em Finanças Pessoais e Fiscalidade",
       "description": "Editora de calculadoras e guias práticos, especializada em finanças pessoais em Portugal. Especializado em IRS, Segurança Social e otimização salarial.",
       "url": "https://ordenadoliquido.com/sobre/"
     })} />
@@ -163,6 +164,7 @@ const ogImage = `https://ordenadoliquido.com/og/${cheminOg || 'accueil'}.png`;
               <li><a href="/faq/" class="hover:text-white no-underline text-neutral-400 transition-colors">Perguntas Frequentes</a></li>
               <li><a href="/legal/" class="hover:text-white no-underline text-neutral-400 transition-colors">Avisos Legais</a></li>
               <li><a href="/privacidade/" class="hover:text-white no-underline text-neutral-400 transition-colors">Pol&iacute;tica de Privacidade</a></li>
+              <li><a href={`mailto:${CONTACT_EMAIL}`} class="hover:text-white no-underline text-neutral-400 transition-colors">Contacto</a></li>
             </ul>
           </div>
           <div>

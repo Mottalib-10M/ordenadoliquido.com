@@ -15,7 +15,7 @@ const ex = linhas.find((l) => l.c === 20000)!;
 const ex50 = linhas.find((l) => l.c === 50000)!;
 
 const faqs = [
-  { q: "Quais são os escalões de IRS em 2027?", a: `Segundo a proposta de Orçamento do Estado para 2027, os nove escalões mantêm as taxas de 2026, de 12,2% a 48%, e os limites sobem 3,88%: o primeiro vai até ${n(E27[0].limiteMax)} € e o último começa acima de ${n(E27[7].limiteMax)} €. A proposta tem votação final global marcada para 24 de novembro de 2026; só depois da publicação da lei os valores ficam definitivos.` },
+  { q: "Quais são os escalões de IRS em 2027?", a: `Segundo a proposta de Orçamento do Estado para 2027, os nove escalões mantêm as taxas de 2026, de 12,2% a 48%, e os limites sobem 3,88%: o primeiro vai até ${n(E27[0].limiteMax)} € e o último começa acima de ${n(E27[7].limiteMax)} €. A proposta foi aprovada em votação final global a 24 de novembro de 2026 e aguarda promulgação e publicação no Diário da República; só depois da publicação da lei os valores ficam definitivos.` },
   { q: "Quanto vou poupar de IRS em 2027?", a: `Depende do rendimento coletável. Com ${n(20000)} € coletáveis, um contribuinte não casado sem dependentes paga ${n(ex.b, 2)} € com os escalões propostos para 2027, contra ${n(ex.a, 2)} € em 2026: menos ${n(ex.d, 2)} € por ano. Com ${n(50000)} €, a poupança é de ${n(ex50.d, 2)} €. O ganho vem só da atualização dos limites, porque as taxas não mudam.` },
   { q: "As taxas de IRS descem em 2027?", a: "Não, face às taxas que se aplicam aos rendimentos de 2026. As taxas dos seis primeiros escalões já desceram em novembro de 2026, com efeitos a 1 de janeiro de 2026, pelo Decreto-Lei n.º 212/2026. A proposta para 2027 repete essas taxas e só atualiza os limites. As propostas da oposição para baixar mais as taxas foram rejeitadas na especialidade." },
   { q: "Quando mudam as tabelas de retenção na fonte de 2027?", a: "As tabelas de retenção de 2027 são aprovadas por despacho do Secretário de Estado dos Assuntos Fiscais depois da publicação do Orçamento, normalmente em janeiro, e aplicam-se aos salários pagos a partir dessa data. Até lá, os empregadores continuam a reter com as tabelas de 2026, e a diferença é acertada na declaração de IRS entregue em 2028." },
@@ -67,7 +67,7 @@ const td = "border border-neutral-200 px-4 py-2";
 
       <div class="prose prose-neutral max-w-none">
         <p class="text-lg text-neutral-600 leading-relaxed mb-8">
-          Os escalões de IRS 2027 ainda não são lei. O Governo entregou a Proposta de Lei n.º 110/XVII/2.ª, que aprova o Orçamento do Estado para 2027, a 8 de outubro de 2026; a atualização dos limites foi aprovada na especialidade a 19 de novembro, e a votação final global está marcada para 24 de novembro de 2026. Esta página mostra os valores da proposta, identificados como tal, e diz o que ainda não foi publicado.
+          Os escalões de IRS 2027 ainda não são lei. O Governo entregou a Proposta de Lei n.º 110/XVII/2.ª, que aprova o Orçamento do Estado para 2027, a 8 de outubro de 2026; a atualização dos limites foi aprovada na especialidade a 19 de novembro, e o Orçamento foi aprovado em votação final global a 24 de novembro de 2026; aguarda promulgação e publicação no Diário da República. Esta página mostra os valores da proposta, identificados como tal, e diz o que ainda não foi publicado.
         </p>
 
         <h2 class="text-2xl font-bold text-neutral-900 mt-10 mb-4">Escalões de IRS 2027 e 2026 lado a lado</h2>
@@ -120,7 +120,7 @@ const td = "border border-neutral-200 px-4 py-2";
 
         <h2 class="text-2xl font-bold text-neutral-900 mt-10 mb-4">O que ainda não está publicado para 2027</h2>
         <ul class="list-disc pl-6 text-neutral-700 leading-relaxed mb-4 space-y-2">
-          <li><strong>A lei do Orçamento.</strong> Até à votação final global e à publicação em Diário da República, os escalões acima são uma proposta e podem ainda mudar.</li>
+          <li><strong>A lei do Orçamento.</strong> Até à promulgação e à publicação em Diário da República, os escalões acima são os da proposta aprovada em votação final global a 24 de novembro de 2026.</li>
           <li><strong>O IAS de 2027.</strong> É atualizado por portaria no fim do ano, com base na inflação e no crescimento. Dele dependem a dedução específica (8,54 × IAS), o limite do IRS Jovem (55 × IAS) e a parte do mínimo de existência que resulta do IAS. Nenhum destes valores é estimado aqui.</li>
           <li><strong>As tabelas de retenção na fonte de 2027.</strong> São publicadas por despacho, normalmente em janeiro. Até lá, os salários continuam a ser retidos com as tabelas de 2026.</li>
           <li><strong>O salário mínimo.</strong> 970 € é o valor do acordo e da proposta de Orçamento, não um valor publicado em decreto-lei.</li>
